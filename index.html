@@ -174,6 +174,18 @@
   .aviso-form.ok { color: var(--sinal); }
   .aviso-form.erro { color: #a3261c; }
   .oculto { position: absolute; left: -9999px; }
+  .contato-grade { display: grid; grid-template-columns: minmax(0, 560px) 240px; gap: 32px; align-items: start; }
+  .contato-grade .foto-contato { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linha); }
+  @media (max-width: 860px) {
+    .contato-grade { grid-template-columns: 1fr; }
+    .contato-grade .foto-contato { max-width: 220px; order: -1; }
+  }
+  /* Status do roteiro */
+  .status { display: inline-block; font-size: .72rem; font-weight: 500; line-height: 1.5; padding: 0 8px; margin-left: 4px; border-radius: 10px; border: 1px solid var(--linha); color: var(--grafite); white-space: nowrap; vertical-align: 1px; }
+  .status.andamento { border-color: var(--ambar); color: var(--ambar); }
+  .status.concluido { border-color: #1f7a3a; color: #1f7a3a; }
+  .status.concluido::before { content: "\2713  "; }
+  .legenda-status { font-size: .85rem; color: var(--grafite); margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -393,6 +405,10 @@
       <li><strong>Tecnólogo em Gestão da Tecnologia da Informação</strong>, Universidade Anhembi Morumbi, 2021 a 2023</li>
       <li><strong>Técnico em Manutenção e Suporte em Informática</strong>, SENAI/SC, 2007 a 2009</li>
     </ul>
+    <h3 class="subtitulo">Aprovações</h3>
+    <ul>
+      <li>Aprovado em 2º lugar no processo seletivo para professor do IFSC, área de Gestão do Conhecimento (2026)</li>
+    </ul>
     <h3 class="subtitulo">Cursos livres</h3>
     <ul>
       <li>Formação DevOps Essentials, 4Linux</li>
@@ -433,34 +449,37 @@
       <div class="card">
         <h3>1º trimestre</h3>
         <ul>
-          <li>Certificação ITIL Foundation (Version 5)</li>
-          <li>Conversas de carreira gratuitas e coleta de depoimentos</li>
+          <li>Certificação ITIL Foundation (Version 5) <span class="status planejado">Planejado</span></li>
+          <li>Conversas de carreira gratuitas e coleta de depoimentos <span class="status planejado">Planejado</span></li>
+          <li>IA no dia a dia: automatizar relatórios e tarefas da operação <span class="status planejado">Planejado</span></li>
         </ul>
       </div>
       <div class="card">
         <h3>2º trimestre</h3>
         <ul>
-          <li>AWS Certified Cloud Practitioner</li>
-          <li>Kit do gestor de operações publicado no GitHub</li>
+          <li>Gestão de projetos: PMBOK 7 e Scrum, com certificação de entrada (PSM I ou CAPM) <span class="status planejado">Planejado</span></li>
+          <li>Gestão do conhecimento e BPMN, com foco em ensino <span class="status planejado">Planejado</span></li>
+          <li>Kit do gestor de operações publicado no GitHub <span class="status planejado">Planejado</span></li>
         </ul>
       </div>
       <div class="card">
         <h3>3º trimestre</h3>
         <ul>
-          <li>HashiCorp Terraform Associate</li>
-          <li>KCNA (Kubernetes)</li>
-          <li>Laboratório de SRE publicado no GitHub</li>
+          <li>Riscos e segurança da informação: LGPD e fundamentos de ISO 27001 <span class="status planejado">Planejado</span></li>
+          <li>AWS Certified Cloud Practitioner <span class="status planejado">Planejado</span></li>
+          <li>Preparação de aulas: planos de aula em gestão do conhecimento, BPMN e IA <span class="status planejado">Planejado</span></li>
         </ul>
       </div>
       <div class="card">
         <h3>4º trimestre</h3>
         <ul>
-          <li>CKA (Kubernetes)</li>
-          <li>Novas propostas de palestra em eventos de tecnologia</li>
+          <li>Laboratório de SRE publicado no GitHub <span class="status planejado">Planejado</span></li>
+          <li>Novas propostas de palestra em eventos de tecnologia <span class="status planejado">Planejado</span></li>
         </ul>
       </div>
     </div>
-    <p class="nota">Durante todo o ano: estudo de inglês, palestras em comunidades e voluntariado. É um plano: as datas podem mudar conforme as oportunidades.</p>
+    <p class="nota">Durante todo o ano: inglês, liderança e desenvolvimento de pessoas, palestras em comunidades e voluntariado. É um plano: as datas podem mudar conforme as oportunidades.</p>
+    <p class="legenda-status">Status: <span class="status planejado">Planejado</span> <span class="status andamento">Em andamento</span> <span class="status concluido">Concluído</span></p>
     </div>
   </div>
 </section>
@@ -532,6 +551,7 @@
     <h2>Contato</h2>
     <div class="corpo">
       <p>Quer falar sobre uma vaga, um projeto ou uma palestra? Mande uma mensagem que eu respondo por e-mail. Para uma conversa de carreira, use o agendamento acima.</p>
+      <div class="contato-grade">
       <form class="form-contato" id="form-contato" action="https://formspree.io/f/xnpdbpjl" method="POST">
         <label>Nome
           <input type="text" name="nome" autocomplete="name" required>
@@ -547,6 +567,8 @@
         <button type="submit">Enviar mensagem</button>
         <p class="aviso-form" id="aviso-form" role="status" aria-live="polite"></p>
       </form>
+      <img class="foto-contato" src="images/foto-contato.jpg" alt="Alexandre segurando um copo escrito Uptime Obsessed em um evento de tecnologia" loading="lazy" width="720" height="900">
+      </div>
     </div>
   </div>
 </section>
